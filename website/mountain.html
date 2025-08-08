@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Destination</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Header / Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      border: 2px solid black;
+    }
+
+    .logo {
+      border: 2px solid black;
+      border-radius: 40px;
+      padding: 5px 20px;
+      font-weight: bold;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-buttons a {
+      text-decoration: none;
+    }
+
+    .nav-buttons button {
+      padding: 8px 20px;
+      border: 2px solid black;
+      background-color: white;
+      cursor: pointer;
+      font-weight: bold;
+      border-radius: 6px;
+    }
+
+    .nav-buttons .active {
+      background-color: #5b9bd5;
+      color: white;
+    }
+
+    /* Main Content */
+    .main {
+      display: flex;
+      padding: 40px;
+      gap: 40px;
+    }
+
+    .left-side {
+      flex: 1;
+    }
+
+    .left-side h1 {
+      font-size: 40px;
+      margin: 0;
+    }
+
+    .left-side small {
+      font-size: 10px;
+      display: block;
+      margin-top: 20px;
+      color: #333;
+    }
+
+    .right-side {
+      flex: 1;
+      background-color: #aaa;
+      padding: 40px;
+      border-radius: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dropdown {
+      width: 80%;
+      padding: 10px;
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    .find-btn {
+      background-color: #5b9bd5;
+      color: white;
+      border: 2px solid #356ea5;
+      padding: 12px 30px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .find-btn:hover {
+      background-color: #4a8ac9;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="logo">IMAGE</div>
+    <div class="nav-buttons">
+      <a href="index.html"><button>HOME</button></a>
+      <a href="booking.html"><button class="active">DESTINATION</button></a>
+      <a href="booking.html"><button>BOOK NOW</button></a>
+      <a href="contact.html"><button>CONTACT US</button></a>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="left-side">
+      <p style="font-size: 10px;">POPULAR PLACE</p>
+      <h1>BEST & AMAZING<br>TRAVELING IN<br>THE CITY</h1>
+      <small>TRUST YOURSELF WITH A JOURNEY TO YOUR INNER SELF</small>
+    </div>
+
+    <div class="right-side">
+      <select class="dropdown" id="destinationSelect">
+        <option disabled selected>WHERE TO :</option>
+        <option>Mountain</option>
+        <option>Sea</option>
+      </select>
+      <button class="find-btn" onclick="findDestination()">FIND NOW</button>
+    </div>
+  </div>
+
+  <script>
+    function findDestination() {
+      const select = document.getElementById('destinationSelect');
+      const choice = select.value;
+      if (choice === "Mountain") {
+        window.location.href = "result.html";
+      } else if (choice === "Sea") {
+        window.location.href = "result2.html";
+      } else {
+        alert("Please choose a destination.");
+      }
+    }
+  </script>
+
+</body>
+</html>

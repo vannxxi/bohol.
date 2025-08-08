@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sea Destination</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      border: 2px solid black;
+    }
+
+    .logo {
+      border: 2px solid black;
+      border-radius: 40px;
+      padding: 5px 20px;
+      font-weight: bold;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-buttons a button {
+      padding: 8px 20px;
+      border: 2px solid black;
+      background-color: white;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .nav-buttons .active {
+      background-color: #5b9bd5;
+      color: white;
+    }
+
+    .content {
+      padding: 30px;
+    }
+
+    .title-button {
+      border: 2px solid black;
+      padding: 15px;
+      text-align: center;
+      border-radius: 15px;
+      width: 250px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .description {
+      width: 50%;
+      background-color: gray;
+      color: white;
+      padding: 50px;
+      border-radius: 40px;
+      margin-bottom: 40px;
+    }
+
+    .images {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 50px;
+    }
+
+    .image-box {
+      background-color: #6dbb45;
+      color: white;
+      flex: 1;
+      text-align: center;
+      padding: 60px 10px;
+      border-radius: 40px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .next-btn {
+      position: absolute;
+      right: 30px;
+      bottom: 30px;
+      padding: 10px 20px;
+      border: 2px solid black;
+      background: white;
+      cursor: pointer;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="logo">IMAGE</div>
+    <div class="nav-buttons">
+      <a href="index.html"><button>HOME</button></a>
+      <a href="mountain.html"><button class="active">DESTINATION</button></a>
+      <a href="booking.html"><button>BOOK NOW</button></a>
+      <a href="contact.html"><button>CONTACT US</button></a>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="title-button">DESTINATION</div>
+    <div class="description">Bohol Sea:
+        The Bohol Sea, also known as the Mindanao Sea, is a rich marine biodiversity hotspot, offering crystal-clear waters, vibrant coral reefs, and abundant marine life. Popular for diving and snorkeling, it is home to sites like Balicasag Island and Panglao, known for dolphin watching, sea turtles, and colorful fish species.</div>
+
+    <div class="images">
+      <div class="image-box" onclick="selectImage('Image 1')">IMAGE 1</div>
+      <img src="bohol4.jpg" alt="Image 1">
+      <div class="image-box" onclick="selectImage('Image 2')">IMAGE 2</div>
+      <img src="bohol3.jpg" alt="Image 1">
+      <div class="image-box" onclick="selectImage('Image 3')">IMAGE 3</div>
+      <img src="bohol7.jpg" alt="Image 1">
+    </div>
+  </div>
+
+  <button class="next-btn" onclick="goToBooking()">NEXT</button>
+
+  <script>
+    let selectedImage = "";
+
+    function selectImage(img) {
+      selectedImage = img;
+      alert("You selected " + img);
+    }
+
+    function goToBooking() {
+      if (!selectedImage) {
+        alert("Please select an image before continuing.");
+        return;
+      }
+      // Save the selection if needed (can use sessionStorage/localStorage)
+      sessionStorage.setItem("selectedDestination", selectedImage);
+      window.location.href = "booking.html";
+    }
+  </script>
+
+</body>
+</html>

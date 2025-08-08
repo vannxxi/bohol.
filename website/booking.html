@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Now</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 2px solid black;
+      padding: 10px;
+    }
+    header nav button {
+      margin-left: 10px;
+      padding: 10px 20px;
+      border: 2px solid black;
+      background: white;
+      cursor: pointer;
+    }
+    .active {
+      background-color: #5b9bd5;
+      color: white;
+    }
+    .container {
+      display: flex;
+      padding: 40px;
+      justify-content: space-between;
+    }
+    .left {
+      width: 50%;
+    }
+    .left h1 {
+      font-size: 40px;
+      margin: 0;
+    }
+    .left p {
+      margin-top: 100px;
+      font-size: 12px;
+    }
+    .right {
+      width: 40%;
+      background-color: #aaa;
+      border-radius: 40px;
+      padding: 20px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: 2px solid black;
+    }
+    .book-btn {
+      background-color: #5b9bd5;
+      border: 2px solid white;
+      border-radius: 50px;
+      color: white;
+      padding: 10px 30px;
+      font-size: 16px;
+      cursor: pointer;
+      display: block;
+      margin: 20px auto 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <button>IMAGE</button>
+    <nav>
+      <button onclick="location.href='index.html'">HOME</button>
+      <button onclick="location.href='mountain.html'">DESTINATION</button>
+      <button class="active">BOOK NOW</button>
+      <button onclick="location.href='contact.html'">CONTACT US</button>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="left">
+      <h6>POPULAR PLACE</h6>
+      <h1>BEST & AMAZING<br>TRAVELING IN<br>THE CITY</h1>
+      <p>TRUST YOURSELF WITH A JOURNEY TO YOUR INNER SELF</p>
+    </div>
+    <div class="right">
+      <div class="form-group">
+        <input type="text" placeholder="NAME:">
+      </div>
+      <div class="form-group">
+        <input type="text" placeholder="WHERE TO:">
+      </div>
+      <div class="form-group">
+        <input type="date" placeholder="DATE OF TRAVEL:">
+      </div>
+      <div class="form-group">
+        <input type="tel" placeholder="CONTACT NO:">
+      </div>
+      <button class="book-btn" onclick="showBookingMessage()">BOOK</button>  <div class="main-box">
+        <p id="successMessage">You successfully booked. Thank you!</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    function showBookingMessage() {
+      document.getElementById("successMessage").style.display = "block";
+    }
+  </script>
+</body>
+</html>
